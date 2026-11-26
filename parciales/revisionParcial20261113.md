@@ -11,6 +11,7 @@
 | Funcional | Los casos base de los ejercicios revisados estaban bien. Faltaban los tipos de todas las funciones, incluidas las auxiliares. | Corrección docente relatada y foto de la respuesta. |
 | Lógica | Conservar los nombres completos de los argumentos según la base dada y escribir las variables completamente en mayúsculas. | Criterio comunicado durante la revisión; no consta como obligación general en las diapositivas. |
 | Lógica | Distinguir la sintaxis de una regla de una consulta y elegir según la consigna. | Corrección del examen y material de teoría/práctica. |
+| Lógica | Recibir un parámetro y devolver un valor mediante argumentos de una regla. | Consigna recordada por el integrante; práctica 8, diap. 27, incisos 3 y 5 como respaldo de la familia. |
 | Lógica | Se marcaron comillas simples faltantes en el literal entre_rios. | Marca en la foto; motivo no consultado al docente. |
 | POO | No se llegó a desarrollar casi nada. Las fotos de un compañero aprobado muestran una presentación abreviada con protocolo reutilizable. | Experiencia relatada y apuntes no oficiales; no prueba que cada línea sea correcta ni que se permita omitir métodos en cualquier consigna. |
 
@@ -39,6 +40,23 @@ La [práctica 8, diap. 18–20 y 22–27](../practica/enunciados/Clase%208%20-%2
 No anteponer `?-` a una definición con `:-`. Antes de escribir, decidir si solicitan definir una regla, consultar hechos/reglas existentes o imprimir explícitamente. No suponer que toda aparición de «mostrar» obliga a usar write: comprobar la consigna. La diap. 19 presenta write, read, == y \\==; practicar estos recursos y distinguirlos de =, =:= e is.
 
 **Literales:** en Prolog estándar, `entre_rios` y `'entre_rios'` representan el mismo átomo. Las diap. 22 y 25 contienen átomos sin comillas (toyota, v001, etc.). La razón de la marca no está confirmada. Conservar exactamente la representación del enunciado; para el literal observado usar `'entre_rios'` como precaución. Las comillas simples son necesarias cuando el átomo no puede escribirse como identificador ordinario (p. ej., contiene espacios). No afirmar que todo átomo debe llevar comillas.
+
+### Argumentos de entrada y salida
+
+El integrante agregó que en el parcial también se pidió recibir un parámetro y devolver un valor. No se dispone del enunciado exacto de ese inciso. La práctica 8, diap. 27, confirma esta familia: el inciso 3 recibe código de vuelo y cantidad de pasajeros y retorna el total; el inciso 5 parte de un destino dado y muestra código, aerolínea y duración.
+
+En Prolog, identificar qué argumentos llegan ligados desde la consulta y cuáles quedan como variables para obtener resultados por unificación. Si el resultado es aritmético, calcularlo con `is` una vez ligados los operandos. No confundir un parámetro recibido con `read`, ni un resultado obtenido por argumento con una impresión mediante `write`.
+
+Ejemplo didáctico independiente (no reconstruye el examen):
+
+```prolog
+doble(NUMERO, RESULTADO) :-
+    RESULTADO is NUMERO * 2.
+```
+
+Consulta: `?- doble(5, RESULTADO).` Resultado esperado: `RESULTADO = 10`. NUMERO llega ligado; RESULTADO se liga durante la ejecución. No hay una instrucción return; el resultado se expone como argumento. La regla usa is, por lo que esta modalidad requiere NUMERO ligado a un valor numérico.
+
+Para cada ejercicio, anotar entradas, salidas y variables internas antes de escribir la cabeza; practicar la definición y una consulta con entradas concretas y salidas libres. Si el ejercicio recibe datos de la base, conservar sus nombres según el criterio de revisión.
 
 ## POO: método solicitado y aplicación, sin reescribir un sistema entero
 

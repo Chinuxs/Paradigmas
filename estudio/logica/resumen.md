@@ -110,6 +110,8 @@ Prolog separa cabeza y cola con `[X|Xs]`. En los ejercicios recursivos hay un ca
 
 **Criterios de evaluación posteriores al parcial:** nombres completos de variables en mayúsculas según encabezados, regla o consulta según consigna y representación de literales fiel a la base. Ver [revisión del 13/11/2026](../../parciales/revisionParcial20261113.md) para distinguir correcciones confirmadas de precauciones. La notación de los ejemplos previos es didáctica.
 
+**Entradas y salidas:** distinguir los argumentos que recibe ligados una regla de los que devuelve mediante unificación. Ejemplo: `doble(NUMERO, RESULTADO) :- RESULTADO is NUMERO * 2.` y consulta `?- doble(5, RESULTADO).` No confundir con `read`/`write`. Practicar también la variante de la práctica 8, diap. 27, inciso 3 (código de vuelo, cantidad de pasajeros y total).
+
 ## ✅ Repaso antes de resolver
 
 - [ ] Puedo explicar cada posición de los predicados que usé.

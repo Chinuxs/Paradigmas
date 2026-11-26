@@ -117,7 +117,7 @@ En las siete hojas se parte de hechos dados y se piden **cinco reglas o consulta
 | Feria 2025 | Código del animal y especie; estado, origen, recinto y ficha. | Edad más crías; suma de edades de dos animales. |
 | Hospital 2025 | Nombre, ID del mecánico, código de especialidad y tipo de contratación. | Tarifa más horas extra. |
 
-**Para estudiar:** leer predicados → dibujar las conexiones → escribir la regla → agregar filtros → usar `is` para calcular → comprobar una respuesta.
+**Para estudiar:** leer predicados → distinguir entradas, salidas y variables internas → dibujar las conexiones → elegir regla o consulta → agregar filtros → usar `is` para calcular → comprobar una respuesta con parámetros concretos cuando corresponda.
 
 Lo reutilizable es el camino entre los datos. **No memorizar el orden de argumentos:** cambia entre bases. Tampoco hay que multiplicar hechos al azar usando variables distintas para un mismo código.
 

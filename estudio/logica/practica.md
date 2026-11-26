@@ -10,6 +10,23 @@
 
 Según la [revisión del práctico 13/11/2026](../../parciales/revisionParcial20261113.md), conservar los nombres completos del encabezado de la base y escribir variables íntegramente en mayúsculas. Los ejemplos didácticos históricos con inicial mayúscula son válidos en Prolog, pero adaptar su nomenclatura al parcial. Respetar predicados, aridad y posiciones. Elegir primero regla (`nombre(...) :- ... .`) o consulta (`?- ... .`), sin combinar encabezados. Si piden impresión explícita, considerar `write`; practicar también `read`, `==` y `\\==` de la diap. 19. Conservar la representación original de los literales; usar `'entre_rios'` como precaución ante la marca del examen, cuya razón no fue confirmada. No es una obligación sintáctica general.
 
+## Entradas y salidas de una regla
+
+El integrante agregó que en el parcial también se pidió recibir un parámetro y devolver un valor. No se dispone del enunciado exacto de ese inciso. La práctica 8, diap. 27, confirma esta familia: el inciso 3 recibe código de vuelo y cantidad de pasajeros y retorna el total; el inciso 5 parte de un destino dado y muestra código, aerolínea y duración.
+
+En Prolog, identificar qué argumentos llegan ligados desde la consulta y cuáles quedan como variables para obtener resultados por unificación. Si el resultado es aritmético, calcularlo con `is` una vez ligados los operandos. No confundir un parámetro recibido con `read`, ni un resultado obtenido por argumento con una impresión mediante `write`.
+
+Ejemplo didáctico independiente (no reconstruye el examen):
+
+```prolog
+doble(NUMERO, RESULTADO) :-
+    RESULTADO is NUMERO * 2.
+```
+
+Consulta: `?- doble(5, RESULTADO).` Resultado esperado: `RESULTADO = 10`. NUMERO llega ligado; RESULTADO se liga durante la ejecución. No hay una instrucción return; el resultado se expone como argumento. La regla usa is, por lo que esta modalidad requiere NUMERO ligado a un valor numérico.
+
+Para cada ejercicio, anotar entradas, salidas y variables internas antes de escribir la cabeza; practicar la definición y una consulta con entradas concretas y salidas libres. Si el ejercicio recibe datos de la base, conservar sus nombres según el criterio de revisión.
+
 ## 1. Traducí la consigna a una ficha
 
 Ejemplo de la [práctica 8, diap. 23](../../practica/enunciados/Clase%208%20-%20Practica.pptx): obtener modelo y precio de los Toyota cuyo kilometraje no exceda 100000.
