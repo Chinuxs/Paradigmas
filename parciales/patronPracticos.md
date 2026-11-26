@@ -6,6 +6,8 @@
 >
 > Comparación inicial de siete modelos, ampliada el 12/11/2026 con las fotos de [Más parciales](indiceMasParciales.md). Ahora tenemos **doce modelos distintos de 2024–2025** para priorizar, además de modelos antiguos y vistas repetidas. Es evidencia de estas hojas, no una garantía del próximo examen ni de su puntaje.
 
+**Actualización posterior al parcial:** aplicar los criterios y controles de [revisión del 13/11/2026](revisionParcial20261113.md). Los patrones de gestión no sustituyen los requisitos de presentación ni los selectores de la cátedra.
+
 ## 🧭 Estructura que se repite
 
 Las siete hojas iniciales tienen tres ejercicios: **POO/Smalltalk, funcional y lógica**. Las nuevas fotos mantienen esa división en los modelos completos legibles, pero amplían las variantes: hay trazas de herencia, distintos incisos de gestión y funciones con dos entradas anidadas o salida escalar. No corresponde fijar una cantidad universal de incisos de POO ni descartar herencia.

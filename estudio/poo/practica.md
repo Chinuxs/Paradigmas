@@ -6,6 +6,12 @@
 
 > **Receta:** ubicar los objetos → revisar el protocolo → crear y cargar → resolver cada inciso → comprobar.
 
+## Formato de parcial: método pedido y protocolo reutilizable
+
+Consultar la [revisión del 13/11/2026](../../parciales/revisionParcial20261113.md) antes de resolver. Identificar clase y lado del método solicitado; escribirlo completo. Si el resto del protocolo se presupone, explicitarlo y utilizarlo en la aplicación sin desarrollar métodos no solicitados. No omitir los que el enunciado exija.
+
+El protocolo docente de [Biblioteca](../../teoria/apuntes/04-clase-biblioteca-helper.md) y [Farmacia](../../practica/helpers/clase-04-colecciones-farmacia-helper.md) distingue `existe:` (objeto, `includes:`), `recuperar:` (posición, `at:`) y búsqueda por atributo (comparación). No asumir que verificar existencia es necesariamente buscar por DNI. Practicar creación/carga con `Prompter prompt:`, `asNumber`, `[MessageBox confirm: '...'] whileTrue: [...]`; recorrido por índice, baja por índice y selección separada; modificación porcentual y diccionario. Los ejemplos abreviados del compañero son apoyo, no resolución oficial; el integrador aprobado complementa las prácticas.
+
 ## 1. Marcá los datos y las acciones
 
 Ejemplo de apoyo: [parcial 2023, ejercicio 1](../../parciales/Parcial_2023.png). El foco de práctica actual está en [Congreso, Feria, Hospital e Inmobiliaria de 2024–2025](../../parciales/guiaParciales.md); esta receta permite preparar sus operaciones comunes.

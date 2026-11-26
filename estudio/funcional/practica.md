@@ -6,6 +6,10 @@
 
 > **Receta:** leer la salida → escribir el tipo → separar niveles → caso base → paso recursivo → trazar un ejemplo.
 
+## Control obligatorio de entrega
+
+Según la [revisión del parcial del 13/11/2026](../../parciales/revisionParcial20261113.md), el docente señaló la falta de tipos en todas las funciones. Escribir las firmas de la principal y de cada auxiliar antes de resolver; comprobar tipos de entrada, salida y de cada rama. No omitirlas aunque Haskell pueda inferirlas. Elegir tipos conforme a la consigna (por ejemplo, `[[Int]] -> [Int]`); practicar el caso vacío y respetar las restricciones de primitivas de cada hoja.
+
 ## 1. Mirá qué debe devolver
 
 | La consigna pide… | Salida típica | Qué construís |

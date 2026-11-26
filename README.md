@@ -50,6 +50,8 @@ Hechos y reglas que permiten responder consultas.
 
 ## 📝 Espacio de parciales
 
+**[Revisión del práctico 13/11/2026: criterios de entrega y preparación](parciales/revisionParcial20261113.md)**. Consultarla antes de practicar; distingue observaciones docentes, criterios preventivos y apuntes no oficiales.
+
 **[Elegir un parcial o un ejercicio →](parciales/guiaParciales.md)**
 
 🎯 [Qué se repite y cómo vamos a prepararlo](parciales/patronPracticos.md)

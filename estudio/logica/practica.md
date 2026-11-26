@@ -6,6 +6,10 @@
 
 > **Receta:** salidas → hechos necesarios → variables compartidas → condiciones → cálculos → consulta de control.
 
+## Control obligatorio de entrega
+
+Según la [revisión del práctico 13/11/2026](../../parciales/revisionParcial20261113.md), conservar los nombres completos del encabezado de la base y escribir variables íntegramente en mayúsculas. Los ejemplos didácticos históricos con inicial mayúscula son válidos en Prolog, pero adaptar su nomenclatura al parcial. Respetar predicados, aridad y posiciones. Elegir primero regla (`nombre(...) :- ... .`) o consulta (`?- ... .`), sin combinar encabezados. Si piden impresión explícita, considerar `write`; practicar también `read`, `==` y `\\==` de la diap. 19. Conservar la representación original de los literales; usar `'entre_rios'` como precaución ante la marca del examen, cuya razón no fue confirmada. No es una obligación sintáctica general.
+
 ## 1. Traducí la consigna a una ficha
 
 Ejemplo de la [práctica 8, diap. 23](../../practica/enunciados/Clase%208%20-%20Practica.pptx): obtener modelo y precio de los Toyota cuyo kilometraje no exceda 100000.

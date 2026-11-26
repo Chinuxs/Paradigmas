@@ -1,8 +1,11 @@
 # Contexto y punto de continuación
 
-Actualizado: **12/11/2026**. Estado compartido; los avances personales se registran en `.ia-local/contexto-personal.md`. El pedido actual prevalece sobre este resumen.
+Actualizado: **26/11/2026**. Estado compartido; los avances personales se registran en `.ia-local/contexto-personal.md`. El pedido actual prevalece sobre este resumen.
 
 ## Enfoque actual
+
+- El 26/11 se cerró la revisión del práctico rendido el 13/11. Un integrante informó que desaprobó y aportó observaciones docentes y apuntes de un compañero aprobado. Ver [registro y criterios de entrega](parciales/revisionParcial20261113.md). No se atribuye este resultado al equipo completo.
+- Próximo paso: retomar el estudio activo de los tres paradigmas con controles de forma y contenido: firmas Haskell, nomenclatura y regla/consulta Prolog, protocolo y resolución abreviada Smalltalk. Priorizar los patrones docentes y comprobar cada consigna; practicar un modelo completo en papel antes del próximo examen. No se confirmó fecha de recuperatorio.
 
 - El usuario informó que el integrador fue aprobado y que rinde la práctica el **13/11/2026**. Quiere estudiar y resolver ejercicios de POO/Smalltalk, funcional/Haskell y lógica/Prolog con material de la cátedra.
 - La portada se reorganizó por los tres paradigmas. Cada espacio en `estudio/poo/`, `estudio/funcional/` y `estudio/logica/` tiene `inicio.md`, `teoria.md` y `practica.md`: teoría breve, recetas, ejemplos, consejos y enlaces a originales. Los helpers detallados de POO mantienen sus rutas.
@@ -16,7 +19,7 @@ Actualizado: **12/11/2026**. Estado compartido; los avances personales se regist
 - La clase 7, p. 8 y práctica diap. 8, excluye ciertas funciones de alto orden del parcial. Dos modelos piden desarrollar las funciones utilizadas sin primitivas de Haskell. Su vigencia y alcance en el examen actual no están confirmados.
 - Las guías contienen ejemplos didácticos y trazas razonadas; no se ejecutaron en conjunto en Dolphin, Haskell ni Prolog. La verificación real de Haskell del 12/11 corresponde solamente al archivo inicial indicado a continuación.
 - Entorno Haskell de esta copia verificado el 12/11: extensión VS Code 2.8.3 y sintaxis 3.8.0; GHCup 0.2.6.2, GHC/GHCi 9.10.3, Cabal 3.16.1.0 y HLS 2.14.0.0 instalados en `E:\haskellTools`. Instalador terminó con salida 0 y PATH de usuario comprobado. Pasaron ocho evaluaciones reales de `practica/resoluciones/funcional/practicaInicial.hs`; HLS seleccionó GHC 9.10.3 y verificó 1 archivo, 0 fallos. Reabrir VS Code para que tome el entorno nuevo; no se inspeccionó visualmente su interfaz. Guía: `estudio/funcional/entornoVscode.md`. Evidencia local: `.ia-local/haskellInstall/resultadoGhci.txt` y `resultadoHls.txt`. No atribuir estas pruebas a todos los ejemplos de las guías.
-- Próximo paso académico: como el usuario quiere comenzar por funcional, practicar conteos (Clínica 06/11/2024), pares/impares (Club 2025), promedios (Laboratorio 2025), condiciones sobre sublistas y transformaciones. Después resolver modelos completos e incluir trazas de herencia. No registrar aprendizaje ni dominio por haber preparado materiales.
+- Variantes pendientes de practicar: promedios, filtrado y aplanado funcional, trazas de herencia y una simulación completa. No registrar aprendizaje ni dominio por haber preparado materiales.
 
 ## Organización y fuentes
 
