@@ -4,6 +4,8 @@
 
 > **Cómo usarlos:** intentá un ejercicio → compará con la guía del tema → explicá tus decisiones → resolvelo otra vez sin ayuda.
 
+**📖 Prioridad actual: teórico.** Empezá por [patrones, ejemplos y puntos para preparar](patronTeoricos.md) y por el [índice del material teórico](indiceTeoricos.md). Hay once hojas distintas en la muestra, incluida una S23 con opciones, V/F y desarrollo; no está confirmado el formato del examen de hoy.
+
 **🎯 Antes de empezar:** [patrón de los prácticos y línea de trabajo](patronPracticos.md). Compara la muestra inicial con los modelos nuevos y distingue lo que se repite de las variantes.
 
 **Ampliación del 12/11:** [26 fotos nuevas clasificadas](indiceMasParciales.md), con ocho modelos adicionales de 2024–2025. Ya son **doce modelos prioritarios**. Se agregan trazas de herencia, promedios, conteos de pares/impares y entradas con dos listas de listas. [Patrones de teoría](patronTeoricos.md).

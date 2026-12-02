@@ -52,9 +52,11 @@ Hechos y reglas que permiten responder consultas.
 
 **[Elegir un parcial o un ejercicio →](parciales/guiaParciales.md)**
 
+📖 **Para el teórico de hoy:** [patrones, prioridades y ejemplos](parciales/patronTeoricos.md) · [material teórico recibido](parciales/indiceTeoricos.md). Incluye una hoja S23 con opción múltiple, verdadero/falso y desarrollo; su fecha de examen no es visible.
+
 🎯 [Qué se repite y cómo vamos a prepararlo](parciales/patronPracticos.md)
 
-**Foco actual: prácticos de 2024 y 2025.** El recorrido incluye Congreso, Feria, Laboratorio, Club, Inmobiliaria y Hospital; los modelos de otros años quedan como apoyo. Los teóricos y ejercicios de clase tienen su clasificación propia.
+**Recorrido para la práctica:** modelos de 2024 y 2025, incluidos Congreso, Feria, Laboratorio, Club, Inmobiliaria y Hospital; los modelos de otros años quedan como apoyo.
 
 📸 [26 fotos adicionales: fechas y clasificación](parciales/indiceMasParciales.md) · [Patrones de teoría](parciales/patronTeoricos.md). La muestra ampliada reúne **doce modelos de 2024–2025**, incluyendo trazas de herencia, promedios y conteos de pares/impares.
 
