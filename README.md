@@ -50,6 +50,8 @@ Hechos y reglas que permiten responder consultas.
 
 ## 📝 Espacio de parciales
 
+**[Revisión del práctico 13/11/2026: criterios de entrega y preparación](parciales/revisionParcial20261113.md)**. Consultarla antes de practicar; distingue observaciones docentes, criterios preventivos y apuntes no oficiales.
+
 **[Elegir un parcial o un ejercicio →](parciales/guiaParciales.md)**
 
 📖 **Para el teórico de hoy:** [patrones, prioridades y ejemplos](parciales/patronTeoricos.md) · [material teórico recibido](parciales/indiceTeoricos.md). Incluye una hoja S23 con opción múltiple, verdadero/falso y desarrollo; su fecha de examen no es visible.

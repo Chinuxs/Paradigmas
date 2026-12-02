@@ -108,6 +108,8 @@ Usa `contar` de arriba como auxiliar. Para `[[3,7],[2],[]]`, el resultado es `[2
 
 📎 [Continuación](../../teoria/material/Clase8-Continuacion-Progr%20Func.pptx), diap. 17 y 22. La solución de la diap. 22 omite el caso de la lista exterior vacía: al completarla debe retornar `[]`.
 
+**Criterio confirmado en revisión docente:** declarar tipos de todas las funciones, incluso auxiliares. Ver [revisión del práctico 13/11/2026](../../parciales/revisionParcial20261113.md).
+
 ## ✅ Repaso antes de resolver
 
 - [ ] Escribí todas las auxiliares necesarias y sus tipos.

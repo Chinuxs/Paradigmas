@@ -10,6 +10,8 @@
 
 **Ampliación del 12/11:** [26 fotos nuevas clasificadas](indiceMasParciales.md), con ocho modelos adicionales de 2024–2025. Ya son **doce modelos prioritarios**. Se agregan trazas de herencia, promedios, conteos de pares/impares y entradas con dos listas de listas. [Patrones de teoría](patronTeoricos.md).
 
+**Antes de resolver:** consultar la [revisión del parcial 13/11/2026](revisionParcial20261113.md) y los controles de entrega de cada paradigma. No alcanza con que el algoritmo sea válido.
+
 ## 🧭 Orden sugerido
 
 | Etapa | Material | Objetivo |

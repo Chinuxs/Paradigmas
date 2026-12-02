@@ -106,6 +106,8 @@ En Empresa, `Permanente` y `Temporario` especializan `Empleado`. El método com�
 
 📎 [Práctica 6](../../practica/enunciados/Clase%206%20-%20Practica.pptx), diap. 4–5 y 15–19. Las diapositivas tienen erratas: el `^super init...` de las subclases retorna antes de inicializar sus propios atributos; usar la llamada a `super` sin ese retorno anticipado y completar la inicialización. Escribir `0.10` como decimal y agrupar las cuentas con paréntesis explícitos.
 
+**Después de la revisión del parcial:** repasar el protocolo completo de una clase administradora, distinguir existencia de búsqueda, entrenar la carga y resolver los cinco incisos de gestión en papel. Ver [registro de revisión](../../parciales/revisionParcial20261113.md).
+
 ## ✅ Repaso antes de resolver
 
 - [ ] Sé qué mensaje va a la clase y cuál a una instancia.
