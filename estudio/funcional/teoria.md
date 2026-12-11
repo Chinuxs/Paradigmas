@@ -27,6 +27,8 @@ doble x = 2 * x
 | `Int` | Un entero. |
 | `Bool` | `True` o `False`. |
 | `Char` | Un carácter, como `'a'`. |
+| `[Char]` o `String` | Una lista de caracteres, como `"mar"`. |
+| `[[Char]]` | Una lista de listas de caracteres, como `["mar","cielo"]`. |
 | `[Int]` | Una lista de enteros. |
 | `[[Int]]` | Una lista cuyas posiciones contienen listas de enteros. |
 | `a` | Un tipo cualquiera; sus apariciones en la firma deben ser compatibles. |
@@ -35,6 +37,8 @@ doble x = 2 * x
 sumaDos :: Int -> Int -> Int
 sumaDos x y = x + y
 ```
+
+Un carácter usa comillas simples (`'a'`); una lista de caracteres usa dobles (`"a"`). `Char` e `Int` tienen inicial mayúscula; `char` e `int` son variables de tipo.
 
 Se usa como `sumaDos 3 4`. Esta firma permite recibir los dos argumentos sucesivamente. La variante que recibe un par usa `(Int, Int) -> Int` y se llama con `(3, 4)`; conviene mantener una sola notación por función.
 
@@ -48,14 +52,16 @@ signo x
     | otherwise = -1
 ```
 
-Se elige la primera guarda verdadera. `otherwise` cubre lo que queda. `=` define; `==` compara.
+Se elige la primera guarda verdadera. `otherwise` cubre lo que queda. `=` define; `==` compara. Todo lo que está a la derecha de `=` pertenece a la rama elegida; `:` construye listas, no representa un ELSE. Cuando hay guardas no se coloca `=` en la cabecera antes de ellas.
 
 Una definición local con `where` permite darle nombre a un cálculo auxiliar:
 
 ```haskell
 cuarta :: Int -> Int
 cuarta x = cuadrado x * cuadrado x
-    where cuadrado n = n * n
+    where
+        cuadrado :: Int -> Int
+        cuadrado n = n * n
 ```
 
 **Evaluación:** para `doble (3 + 4)`, el orden aplicativo simplifica primero el argumento: `doble 7`. El orden normal sustituye primero la función: `2 * (3 + 4)`. En este ejemplo ambos llegan a `14`.
@@ -73,7 +79,7 @@ cuarta x = cuadrado x * cuadrado x
 | `(x:xs)` | Lista no vacía: primer elemento y lista restante. |
 | `(xs:xss)` | Mismo mecanismo; si es una lista de listas, `xs` es la primera sublista. |
 
-Los nombres `x`, `xs` y `xss` son una convención. Lo que fija su significado es el tipo y la posición en el patrón.
+Los nombres `x`, `xs` y `xss` son una convención. Lo que fija su significado es el tipo y la posición en el patrón. Para el parcial adoptamos `(x:xs)` en listas simples y `(xs:xss)` en listas anidadas, tal como la práctica 7 (diap. 24) y la continuación (diap. 3). `ys` puede distinguir una segunda lista independiente. No hay evidencia de que otros nombres se penalicen.
 
 **Truco:** si la entrada es `[[1,2], [8], []]`, entonces `xs = [1,2]` y `xss = [[8], []]`.
 
@@ -127,6 +133,12 @@ Para obtener la longitud de cada sublista:
 ```
 
 La función exterior procesa `(xs:xss)`; la auxiliar procesa `(x:xs)`. Esta separación permite cambiar la tarea interior sin rehacer todo el recorrido.
+
+## 8. Componer funciones con tipos compatibles
+
+Si `auxiliar xs` devuelve `[Int]` y `aplanar xss` también, se pueden pasar ambas expresiones como argumentos a `concatenar (auxiliar xs) (aplanar xss)`. En cambio, `xs : resto` conserva el nivel anidado cuando `xs` es una sublista y `resto` una lista de listas. Si hay un argumento adicional `n`, mantenerlo en cada llamada según corresponda.
+
+**[Guía ampliada de listas recursivas](listasRecursivas.md):** caracteres, guardas, concatenación propia, aplanamiento, filtrado y transformación con ejemplos y casos límite.
 
 ## 💡 Tres correcciones útiles del material
 
