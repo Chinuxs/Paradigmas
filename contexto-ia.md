@@ -1,8 +1,14 @@
 # Contexto y punto de continuación
 
-Actualizado: **02/12/2026**. Estado compartido; los avances personales se registran en `.ia-local/contexto-personal.md`. El pedido actual prevalece sobre este resumen.
+Actualizado: **10/12/2026**. Estado compartido; los avances personales se registran en `.ia-local/contexto-personal.md`. El pedido actual prevalece sobre este resumen.
 
 ## Enfoque actual
+
+- 10/12: se amplió la documentación de Funcional en [listasRecursivas.md](estudio/funcional/listasRecursivas.md), enlazada desde portada, inicio, teoría, práctica y resumen. Incluye Char, guardas, composición de auxiliares, concatenación recursiva, aplanamiento, Inmobiliaria 2024, variante de pares y Feria 2025. Se contrastaron las presentaciones originales (práctica 7 y continuación) y las fotografías de Inmobiliaria y Feria; los dos PDF teóricos quedan pendientes de lectura directa en esta ronda. Código y casos revisados por razonamiento, no ejecutados en GHCi.
+- Para continuar la práctica de recuperatorio: conteos pares/impares (Club 05/11/2025), promedios condicionados (Laboratorio y Supermercado 2025), dos entradas anidadas, restantes variantes y simulación. Repetir sin asistencia concatenación, filtrado y transformación antes de declarar dominio. El progreso y los resultados de examen individuales se mantienen fuera del contexto compartido, según AGENTS.md.
+- Control de entrega: consultar originales y revisión docente, usar `(x:xs)` y `(xs:xss)` como convención de estudio, declarar tipos de todas las auxiliares, distinguir paridad de elementos y de longitudes, comprobar argumentos y casos límite. No se confirmó una prohibición docente de nombres de variables alternativos.
+
+### Antecedentes del 02/12 y sesiones anteriores
 
 - El usuario informó que rinde el **teórico hoy, 02/12/2026**, y pidió analizar la nueva tanda para identificar patrones y estudiar esos puntos. La prioridad anterior en prácticos queda como material de apoyo; no se confirmó el formato del examen de hoy.
 - Se revisó `E:\UTN\Paradigmas\Parcial_Teoria` y la carpeta externa de parciales: diez fotos con otros nombres repiten cuestionarios conocidos; hay un banco de 68 preguntas de POO/UML y dos PDF resueltos con errores, que no se consideran exámenes nuevos ni soluciones oficiales. Apareció una hoja S23 tema 1 con siete puntos y fecha de examen no visible: opciones, V/F, completar, función y desarrollos. La muestra queda en once hojas distintas. Copias de la hoja y PDF, clasificación y límites en `parciales/indiceTeoricos.md`; patrón, ejemplos y prioridades en `parciales/patronTeoricos.md`.
