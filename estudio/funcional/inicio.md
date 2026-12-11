@@ -8,6 +8,8 @@
 
 **🎯 Para el recuperatorio:** [filtrado, concatenación, aplanamiento y transformación](listasRecursivas.md), con ejercicios y soluciones para consultar después de intentar.
 
+**🧰 Para consultar sintaxis:** [expresiones, operadores y construcción de listas](sintaxisHaskell.md), con distinción entre evidencia docente y recursos estándar.
+
 **💻 Para programar:** [primer uso de VS Code y GHCi](entornoVscode.md), con un archivo inicial basado en la práctica 7.
 
 ## 🧭 Recorrido de estudio
