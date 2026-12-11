@@ -126,7 +126,7 @@ La auxiliar construye una lista de enteros; la exterior agrega esa lista como un
 | Quitar vocales y aplanar | Quitar vocales de una lista y concatenar | Unir la sublista filtrada con el resto. |
 | Promedio por sublista par | Longitud y suma | Agregar un promedio si cumple y no está vacía. |
 
-Para paridad, en Haskell se escribe ``longitud xs `mod` 2 == 0``. Una longitud de cero es par; si después dividís por esa longitud, hay que resolver el caso vacío antes. Para promedios, revisar además la conversión de enteros a un tipo que admita división fraccionaria.
+Para paridad, en Haskell se escribe ``longitud xs `mod` 2 == 0``. Una longitud de cero es par; si después dividís por esa longitud, hay que resolver el caso vacío antes. Para promedios, revisar que `/` necesita tipos fraccionarios y `mod` enteros; ver [resolución del pizarrón y alternativas](listasRecursivas.md#10-promedios-condicionados--laboratorio-07112025-s22) y [operadores y conversiones](sintaxisHaskell.md). No se localizó respaldo específico de `fromIntegral`.
 
 ## 🚧 Errores frecuentes
 
