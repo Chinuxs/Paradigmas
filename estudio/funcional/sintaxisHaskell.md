@@ -86,7 +86,7 @@ Si `a` y `b` son enteros y `resto :: [Int]`, entonces `a : b : resto` agrega amb
 | `f x + 1` | Sumar uno al resultado de `f x`. |
 | `(x,y)` | Tupla (no lista); sus posiciones pueden tener tipos distintos. |
 | `[x,y]` | Lista de dos elementos del mismo tipo. |
-| `(x:xs)` | En una cabecera, patrón de cabeza y cola no vacías en conjunto. |
+| `(x:xs)` | En una cabecera, patrón de lista no vacía; la cola puede ser `[]`. |
 | `(xs:xss)` | En una lista anidada, primera sublista y resto. |
 
 La aplicación de funciones tiene mayor precedencia que los operadores infijos. La firma permite decidir cuántos argumentos recibe cada ecuación y llamada. Para nuestro estudio, mantener `x:xs` y `xs:xss` como convención de cátedra. `ys` sirve como segunda lista independiente.
@@ -100,13 +100,13 @@ La aplicación de funciones tiene mayor precedencia que los operadores infijos. 
 | `/=` | Desigualdad | `x /= 2` |
 | `<`, `>`, `<=`, `>=` | Comparaciones de orden | `x >= 0` |
 | `+`, `-`, `*` | Aritmética | `x + 1` |
-| `mod` | Resto modular de enteros | `x `mod` 2 == 0` |
+| `mod` | Resto modular de enteros | ``x `mod` 2 == 0`` |
 | `:` | Anteponer un elemento | `x : xs` |
 | `++` | Concatenar listas (si se permite) | `xs ++ ys` |
 
-En Haskell estándar la desigualdad se expresa con `/=`, no `!=` (este último no es el operador predefinido de desigualdad). `mod x 2` y `x `mod` 2` son aplicaciones equivalentes; las comillas invertidas permiten usar un nombre de función en posición infija. `MOD` no es el nombre de la función estándar.
+En Haskell estándar la desigualdad se expresa con `/=`, no `!=` (este último no es el operador predefinido de desigualdad). `mod x 2` y ``x `mod` 2`` son aplicaciones equivalentes; las comillas invertidas permiten usar un nombre de función en posición infija. `MOD` no es el nombre de la función estándar.
 
-Cero y los enteros negativos divisibles por dos son pares. `x `mod` 2 /= 0` es una condición de imparidad. Si se cuenta, sumar cero es innecesario: `0 + contar xs` equivale a `contar xs`.
+Cero y los enteros negativos divisibles por dos son pares. ``x `mod` 2 /= 0`` es una condición de imparidad. Si se cuenta, sumar cero es innecesario: `0 + contar xs` equivale a `contar xs`.
 
 ## 6. Guardas, casos base y construcción del retorno
 
@@ -144,6 +144,19 @@ Los fragmentos son esquemas: verificar tipos y pasar todos los parámetros extra
 ## 8. Comprobación activa
 
 Antes de mirar [Club 2025 en la guía de listas recursivas](listasRecursivas.md), intentar explicar qué devuelve `[doble 3, cuadrado 3]`, por qué `6 : 9` falla, cómo corregirlo con `:`, y qué diferencia hay entre `[6,9]` y `[[6,9]]`. Después construir dos resultados por sublista sin concatenar.
+
+## 9. Qué está respaldado por la cátedra y qué es complementario
+
+| Recurso | Evidencia revisada |
+| --- | --- |
+| Corchetes, lista vacía, unitaria y anidada | Práctica 7, diap. 24; continuación, diap. 3. |
+| Constructor `:` con elemento a izquierda y lista a derecha | Práctica 7, diap. 25 (otras fórmulas de esa diapositiva mezclan notaciones). |
+| Resultado de una auxiliar como elemento | Práctica 7, diap. 34: `longLisv2(xs:xss) = contar xs:longLisv2 xss`. |
+| Conteo condicionado y guardas | Práctica 7, diap. 29 y 31. |
+| Paridad mediante `mod` | Continuación, diap. 5 (notación normalizada en esta guía). |
+| Listas con llamadas dentro de corchetes, encadenar dos constructores, desigualdad `/=` y reglas de precedencia | Sintaxis estándar de Haskell; no se localizaron esas formas exactas en las diapositivas revisadas ni confirmación docente específica. |
+
+La práctica 7, diap. 8, excluye `map`, `filter`, `take` y `takeWhile`. No confundir esa restricción con prohibir corchetes o constructores del lenguaje; tampoco inferir que todo recurso válido esté confirmado para el examen. Para practicar en papel, priorizar `:` por su presencia directa en los ejemplos recursivos de la cátedra. Verificar cada consigna y no presentar una variante como solución oficial sin evidencia.
 
 ## Fuentes y límites
 
