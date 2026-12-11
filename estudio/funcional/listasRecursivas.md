@@ -1,6 +1,6 @@
 # 🔁 Funcional · Filtrar, concatenar y transformar listas
 
-[← Tema](inicio.md) · [Teoría](teoria.md) · [Práctica](practica.md) · [Resumen](resumen.md)
+[← Tema](inicio.md) · [Teoría](teoria.md) · [Práctica](practica.md) · [Resumen](resumen.md) · [Sintaxis](sintaxisHaskell.md)
 
 > Guía de apoyo para el recuperatorio: elegir la forma del resultado, separar responsabilidades y combinar funciones recursivas sin depender de primitivas de procesamiento de listas. Las soluciones son propuestas de estudio, no soluciones oficiales.
 
@@ -238,7 +238,77 @@ Acá la salida es `[[Int]]`. Una sublista es un elemento de la lista exterior; p
 
 Una lista de longitud cero es par, pero incrementar una lista vacía devuelve `[]` y conserva su lugar.
 
-## 9. Cómo enganchar las auxiliares sin perderse
+## 9. Dos resultados por sublista — Club, 05/11/2025 (S24)
+
+[Foto original, punto 2](../../parciales/masParciales/WhatsApp%20Image%202026-11-11%20at%2015.35.52.jpeg). Dada una lista de listas de enteros, devolver una lista con la cantidad de pares e impares de cada sublista. El ejemplo original determina el orden: primero pares, después impares, en una sola lista plana.
+
+```text
+Entrada: [[1,1,1,2,2],[3,5,5,8,8,8,8],[1],[2],
+          [2,2,2,2,2],[9,1,2],[2,0,1,8],[3,1]]
+Salida:  [2,3,4,3,0,1,1,0,5,0,1,2,3,1,0,2]
+```
+
+La hoja no explicita una prohibición de primitivas en este punto; se mantiene recursión propia como preparación. Una sublista vacía se interpreta como dos conteos iguales a cero; el ejemplo original no incluye este caso.
+
+<details>
+<summary>Ver resolución con concatenación propia después de intentar</summary>
+
+```haskell
+pares :: [Int] -> Int
+pares [] = 0
+pares (x:xs)
+    | x `mod` 2 == 0 = 1 + pares xs
+    | otherwise = pares xs
+
+impares :: [Int] -> Int
+impares [] = 0
+impares (x:xs)
+    | x `mod` 2 /= 0 = 1 + impares xs
+    | otherwise = impares xs
+
+conteos :: [[Int]] -> [Int]
+conteos [] = []
+conteos (xs:xss) =
+    concatenar (pares xs : impares xs : []) (conteos xss)
+```
+
+Se reutiliza `concatenar` de la sección 4. Ambas funciones de conteo retornan `Int`, no `[Int]`. Por eso `pares xs : impares xs` no es una expresión bien tipada. En cambio, `pares xs : impares xs : []` construye una lista con los resultados de las dos funciones y equivale a `[pares xs, impares xs]`. El constructor asocia hacia la derecha. Ver [sintaxis y expresiones](sintaxisHaskell.md).
+
+</details>
+
+<details>
+<summary>Ver alternativa sin concatenación</summary>
+
+```haskell
+conteosDirectos :: [[Int]] -> [Int]
+conteosDirectos [] = []
+conteosDirectos (xs:xss) = pares xs : impares xs : conteosDirectos xss
+```
+
+Usa las mismas auxiliares de conteo. El retorno recursivo ya es una lista de enteros; se anteponen dos elementos en ese orden, sin crear una sublista intermedia.
+
+```text
+conteosDirectos [[1,2,4],[3]]
+= 2 : 1 : conteosDirectos [[3]]
+= 2 : 1 : (0 : 1 : [])
+= [2,1,0,1]
+```
+
+</details>
+
+| Entrada | Salida esperada |
+| --- | --- |
+| `[]` | `[]` |
+| `[[]]` | `[0,0]` |
+| `[[],[2,3],[]]` | `[0,0,1,1,0,0]` |
+| `[[2,4],[1,3]]` | `[2,0,0,2]` |
+| `[[-2,-3,0]]` | `[2,1]` |
+
+**Errores de práctica:** usar `!=` en lugar de `/=`; intentar unir dos enteros mediante un solo `:`; confundir dos conteos en una lista plana con una sublista. Sumar cero en la rama restante es válido pero redundante.
+
+**Respaldo docente:** práctica 7, diap. 24 (listas), 25 (elemento a izquierda y lista a derecha), 29 y 31 (conteo), 34 (`contar xs : longLisv2 xss`); continuación, diap. 5 (paridad). Estas fuentes respaldan las herramientas básicas, pero no muestran literalmente las tres alternativas anteriores; son aplicaciones de sintaxis estándar, no una solución oficial ni una confirmación específica de aceptación docente. Como opción conservadora de estudio, priorizar el constructor `:` usado en los ejemplos recursivos de cátedra. No se ejecutó en GHCi.
+
+## 10. Cómo enganchar las auxiliares sin perderse
 
 1. Leer la consigna y escribir entrada y salida, incluso el nivel de anidamiento.
 2. Dar el tipo de cada función y el caso base.
@@ -250,6 +320,7 @@ Una lista de longitud cero es par, pero incrementar una lista vacía devuelve `[
 | Resultado exterior | Construcción típica |
 | --- | --- |
 | Un número por sublista: `[Int]` | `contar xs : funcion xss` |
+| Dos números por sublista: `[Int]` | `auxiliar1 xs : auxiliar2 xs : funcion xss` |
 | Lista plana de todos los resultados interiores: `[Int]` o `[Char]` | `concatenar (auxiliar xs) (funcion xss)` |
 | Lista de listas: conservar una sublista | `xs : funcion xss` |
 | Lista de listas: transformar una sublista | `auxiliar xs : funcion xss` |
@@ -267,11 +338,11 @@ Los fragmentos son esquemas; añadir parámetros extra en las llamadas cuando la
 - [ ] La recursión avanza y contempla `[]`, `[[]]`, ninguna coincidencia y los demás límites relevantes.
 - [ ] Respeté la restricción de funciones predefinidas del enunciado y puedo resolver una variante sin mirar la solución.
 
-## 10. Fuentes y alcance
+## 11. Fuentes y alcance
 
 - [Práctica 7](../../practica/enunciados/Clase%207%20-%20Practica.pptx): diap. 8 (restricción de `map`, `filter`, `take`, `takeWhile`), 24–25 (listas y operaciones), 28–34 (recursión, parámetros, auxiliares).
 - [Continuación de Funcional](../../teoria/material/Clase8-Continuacion-Progr%20Func.pptx): diap. 3–5 (listas, operaciones, paridad), 14–16 (recorrido exterior, guardas y auxiliares), 17 y 22 (selección de sublistas).
 - [Revisión del práctico 13/11/2026](../../parciales/revisionParcial20261113.md): firmas de todas las funciones, incluidas las auxiliares.
-- Fotos de Inmobiliaria y Feria enlazadas en las secciones correspondientes.
+- Fotos de Inmobiliaria, Feria y Club enlazadas en las secciones correspondientes.
 
 Los ejemplos y las trazas de esta guía son adaptaciones y propuestas de estudio contrastadas con las presentaciones y fotos originales consultadas. No se afirma que los nombres alternativos estén prohibidos, ni que `++` y `concat` estén expresamente prohibidos en todos los exámenes. La lectura directa de los dos PDF teóricos quedó pendiente en esta ronda. Resultados esperados revisados por razonamiento; no se ejecutó el código en GHCi.
