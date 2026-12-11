@@ -132,6 +132,19 @@ Recordá: `:` no es ELSE. La guarda tiene forma `| condicion = resultado`; `othe
 
 [Ver guía de listas recursivas](listasRecursivas.md): ejemplos completos con tipos concretos, Inmobiliaria 2024, Feria 2025, variantes y casos límite.
 
+### Sintaxis de bolsillo
+
+| Escribo | Significa |
+| --- | --- |
+| `[f x,g x]` | Lista de dos resultados del mismo tipo. |
+| `a : b : []` | `[a,b]`, asociando hacia la derecha. |
+| `a : b : resto` | Agregar dos elementos a una lista. |
+| `a : b` (ambos enteros) | Error de tipos. |
+| `f (g x) y` | Dos argumentos; el primero es el resultado de otra función. |
+| `/=` | Distinto; no `!=`. |
+
+[Guía de sintaxis y expresiones](sintaxisHaskell.md) · [Club 2025: dos conteos por sublista](listasRecursivas.md). Las variantes son sintaxis estándar; no todas aparecen literalmente en las fuentes docentes. Priorizar `:` como en la práctica 7, diap. 34.
+
 ## ✅ Repaso antes de resolver
 
 - [ ] Escribí todas las auxiliares necesarias y sus tipos.
