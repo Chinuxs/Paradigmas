@@ -158,11 +158,60 @@ Antes de mirar [Club 2025 en la guía de listas recursivas](listasRecursivas.md)
 
 La práctica 7, diap. 8, excluye `map`, `filter`, `take` y `takeWhile`. No confundir esa restricción con prohibir corchetes o constructores del lenguaje; tampoco inferir que todo recurso válido esté confirmado para el examen. Para practicar en papel, priorizar `:` por su presencia directa en los ejemplos recursivos de la cátedra. Verificar cada consigna y no presentar una variante como solución oficial sin evidencia.
 
+
+## 10. Operadores lógicos y validación de listas
+
+| Expresión | Significado | Respaldo |
+| --- | --- | --- |
+| `a && b` | Ambas condiciones verdaderas (AND). | Práctica 7, diap. 21. |
+| `a \|\| b` | Al menos una verdadera (OR). | Haskell estándar; sin ejemplo exacto localizado en las fuentes revisadas. |
+| `not a` | Negar un booleano. | Haskell estándar; sin respaldo específico localizado. |
+| `longitud xs > 0` | Lista no vacía, usando conteo propio. | Combinación de práctica 7, diap. 16 y 29. |
+| `xs /= []` | Comparar con la lista vacía (elementos con igualdad definida). | Sintaxis estándar; sin ejemplo exacto localizado. |
+| `not (null xs)` | Lista no vacía. | Predefinidas; sin respaldo específico localizado. |
+
+Ejemplo independiente:
+
+```haskell
+entreValores :: Int -> Bool
+entreValores x
+    | x > 5 && x < 10 = True
+    | otherwise = False
+```
+
+`&&` combina dos expresiones de tipo Bool: solo devuelve True cuando ambas son verdaderas. Los paréntesis alrededor de cada comparación son opcionales aquí. En una guarda con longitud par, agregar primero la condición `longitud xs > 0` evita calcular el promedio de una sublista vacía. El cero es par. No se encontró una recomendación docente explícita sobre cuál de estas formas de comprobar el vacío elegir; se prioriza el conteo propio y la comparación por estar enseñados.
+
+## 11. División, tipos numéricos y conversiones
+
+| Tipo / operador | Uso |
+| --- | --- |
+| `Int` | Enteros de precisión acotada; conteos y módulo. |
+| `Integer` | Enteros de precisión arbitraria. |
+| `Float` | Fraccionarios de precisión simple. |
+| `Double` | Fraccionarios de mayor precisión. |
+| `Long` | No es un tipo numérico estándar predefinido de Haskell. |
+| `/` | División fraccionaria: `7 / 2` produce 3.5. |
+| `div` | División entera: `div 7 2` produce 3. |
+| `mod` | Resto modular de enteros. |
+| `fromIntegral` | Conversión de un entero al tipo numérico requerido por el contexto. |
+
+Ejemplo docente: [Práctica 7, diap. 21](../../practica/enunciados/Clase%207%20-%20Practica.pptx), calculadora con firma `calc :: String -> Float -> Float -> Float`. Usa `x / y` y controla `s == "/" && y == 0` mediante `error`. Respalda Float, división, && y control del divisor cero. La diap. 16 usa > y la 29 enseña conteo con Int. La continuación, diap. 5, enseña mod. No se localizaron fromIntegral ni div en los textos revisados de las cinco fuentes; tampoco una prohibición específica de estos dos nombres.
+
+En Haskell estándar, declarar un retorno Float no convierte automáticamente los operandos Int de /. Si se permite fromIntegral, puede escribirse:
+
+```haskell
+dividir :: Int -> Int -> Float
+dividir x y = fromIntegral x / fromIntegral y
+```
+
+Precondición: y distinto de cero. Esta alternativa es sintaxis estándar, no está confirmada específicamente por el docente. Si la consigna admite números (no obliga a Int), se puede evitar la conversión contando por separado con Int para mod y Float para /, y sumando una lista de Float. Ver [promedios y resolución del pizarrón](listasRecursivas.md#10-promedios-condicionados--laboratorio-07112025-s22). Si exige entrada Int, no cambiarla silenciosamente a Float: consultar criterio docente para la conversión.
+
+
 ## Fuentes y límites
 
-- [Práctica 7](../../practica/enunciados/Clase%207%20-%20Practica.pptx), diap. 8, 24–25, 28–34: restricciones, patrones, recursión y conteo.
+- [Práctica 7](../../practica/enunciados/Clase%207%20-%20Practica.pptx), diap. 8, 16, 21, 24–25, 28–34: restricciones, patrones, recursión y conteo.
 - [Continuación de Funcional](../../teoria/material/Clase8-Continuacion-Progr%20Func.pptx), diap. 3–5 y 14–16: listas, paridad, guardas y auxiliares.
 - [Club 05/11/2025 S24, punto 2](../../parciales/masParciales/WhatsApp%20Image%202026-11-11%20at%2015.35.52.jpeg): dos conteos por sublista, salida plana.
 - [Revisión docente 13/11/2026](../../parciales/revisionParcial20261113.md): firmas completas.
 
-La construcción de listas con expresiones, asociatividad, precedencia y desigualdad se explican como sintaxis estándar complementaria de Haskell; no se atribuyen literalmente a las diapositivas ni se presentan como confirmación docente de todos los recursos permitidos. Los ejemplos están razonados, no ejecutados en GHCi. Los PDF teóricos siguen pendientes de lectura directa en esta ronda.
+La construcción de listas con expresiones, asociatividad, precedencia y desigualdad se explican como sintaxis estándar complementaria de Haskell; no se atribuyen literalmente a las diapositivas ni se presentan como confirmación docente de todos los recursos permitidos. Los ejemplos están razonados, no ejecutados en GHCi. El 11/12 se revisó el texto extraído de los dos PDF teóricos (Clase 7 2026 y Clase 8 Introducción), las tres presentaciones originales y la foto del pizarrón; no se hizo inspección visual completa de los PDF. Si falta acceso a un original o a imágenes necesarias, solicitar ese archivo antes de afirmar respaldo.
