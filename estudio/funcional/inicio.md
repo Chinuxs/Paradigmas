@@ -6,6 +6,8 @@
 
 **⚡ Para repasar:** [resumen de teoría y práctica de la cátedra](resumen.md).
 
+**🎯 Para el recuperatorio:** [filtrado, concatenación, aplanamiento y transformación](listasRecursivas.md), con ejercicios y soluciones para consultar después de intentar.
+
 **💻 Para programar:** [primer uso de VS Code y GHCi](entornoVscode.md), con un archivo inicial basado en la práctica 7.
 
 ## 🧭 Recorrido de estudio
@@ -17,6 +19,8 @@
 | 3 | Caso base y recursión | Sumar, contar y reemplazar. |
 | 4 | Dos niveles de listas | Una función exterior y una auxiliar. |
 | 5 | Elegir qué construir | Contar por sublista, filtrar o transformar. |
+| 6 | Aplanar y combinar auxiliares | Concatenación propia, Inmobiliaria 2024 y variante de pares. |
+| 7 | Transformar y mantener parámetros | Feria 2025, después conteos y promedios. |
 
 Empezá por [teoría desde cero](teoria.md), seguí con la [receta de resolución](practica.md) y recién después intentá un parcial sin mirar los ejemplos.
 
