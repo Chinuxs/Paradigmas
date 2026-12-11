@@ -308,7 +308,86 @@ conteosDirectos [[1,2,4],[3]]
 
 **Respaldo docente:** práctica 7, diap. 24 (listas), 25 (elemento a izquierda y lista a derecha), 29 y 31 (conteo), 34 (`contar xs : longLisv2 xss`); continuación, diap. 5 (paridad). Estas fuentes respaldan las herramientas básicas, pero no muestran literalmente las tres alternativas anteriores; son aplicaciones de sintaxis estándar, no una solución oficial ni una confirmación específica de aceptación docente. Como opción conservadora de estudio, priorizar el constructor `:` usado en los ejemplos recursivos de cátedra. No se ejecutó en GHCi.
 
-## 10. Cómo enganchar las auxiliares sin perderse
+
+## 10. Promedios condicionados — Laboratorio, 07/11/2025 (S22)
+
+[Foto original, punto 2](../../parciales/masParciales/WhatsApp%20Image%202026-11-11%20at%2015.35.52%20%281%29.jpeg). Devolver promedios de sublistas de números de longitud par. Mismo enunciado y ejemplo en [Clínica 17/11/2023](../../parciales/masParciales/WhatsApp%20Image%202026-11-11%20at%2015.35.51%20%281%29.jpeg) y [Supermercado 28/11/2025](../../parciales/masParciales/WhatsApp%20Image%202026-11-11%20at%2015.35.50%20%281%29.jpeg).
+
+Entrada: `[[2,6],[3,8,2,28],[2,4,6],[4,8],[2,3,8,5,8,2]]`. Salida impresa: `[4,10.25,6,4.7]`. El último promedio exacto es 28/6; no se pide redondear. No hay prohibición expresa de primitivas en estos puntos.
+
+### Resolución de clase: evidencia directa y límite
+
+[Foto del pizarrón 10/11/2026](../../parciales/imagenesRecibidas/WhatsApp%20Image%202026-11-10%20at%2019.39.58.jpeg). Transcripción normalizada de la estrategia visible:
+
+```haskell
+fun1 :: [[Int]] -> [Float]
+fun1 [] = []
+fun1 (xs:xss)
+    | cant xs `mod` 2 == 0 = (suma xs / cant xs) : fun1 xss
+    | otherwise = fun1 xss
+
+cant :: [Int] -> Int
+cant [] = 0
+cant (x:xs) = 1 + cant xs
+
+suma :: [Int] -> Int
+suma [] = 0
+suma (x:xs) = x + suma xs
+```
+
+**Esta transcripción no compila como Haskell estándar:** / exige operandos fraccionarios, pero ambas auxiliares devuelven Int. Tampoco evita sublistas vacías. No usa fromIntegral. La estrategia conceptual es sumar, contar, comprobar longitud par y anteponer un solo promedio con :. No se necesita concatenar. No presentar esta foto como solución ejecutada ni afirmar que se haya confirmado la aceptación de una corrección determinada.
+
+### Adaptaciones de estudio (no oficiales)
+
+La guarda `(longitud xs > 0) && (longitud xs `mod` 2 == 0)` añade la protección de vacío, usando conteo propio, >, mod y &&. Mantener el patrón `(xs:xss)` y llamar con xss, no xxs. La consigna no indica qué hacer con sublistas vacías; descartarlas es un criterio de estudio para evitar dividir por cero.
+
+<details>
+<summary>Alternativa sin conversiones predefinidas, si la entrada admite Float</summary>
+
+```haskell
+longitud :: [Float] -> Int
+longitud [] = 0
+longitud (x:xs) = 1 + longitud xs
+
+longitudDecimal :: [Float] -> Float
+longitudDecimal [] = 0
+longitudDecimal (x:xs) = 1 + longitudDecimal xs
+
+sumador :: [Float] -> Float
+sumador [] = 0
+sumador (x:xs) = x + sumador xs
+
+promedio :: [[Float]] -> [Float]
+promedio [] = []
+promedio (xs:xss)
+    | (longitud xs > 0) && (longitud xs `mod` 2 == 0) =
+        (sumador xs / longitudDecimal xs) : promedio xss
+    | otherwise = promedio xss
+```
+
+Las dos longitudes sirven a propósitos diferentes: Int para mod y Float para /. Los literales del ejemplo se interpretan como Float por la firma. Esta adaptación usa recursos enseñados, pero no es la resolución de la cátedra ni una solución para una firma obligatoria [[Int]] -> [Float].
+
+</details>
+
+<details>
+<summary>Alternativa si la entrada debe ser Int y se permite fromIntegral</summary>
+
+Con las auxiliares Int de la foto, la expresión fraccionaria es `fromIntegral (suma xs) / fromIntegral (cant xs)`, conservando la firma original y agregando la condición de longitud positiva. La función estándar fromIntegral no tiene respaldo docente localizado. Consultar si la consigna exige desarrollar todas las funciones o prohíbe conversiones.
+
+</details>
+
+| Entrada | Salida esperada aproximada |
+| --- | --- |
+| `[]` | `[]` |
+| `[[]]` | `[]` (criterio de estudio) |
+| `[[0,0],[3]]` | `[0.0]` |
+| `[[],[3,8,2,28],[2,4,6]]` | `[10.25]` |
+| `[[-4,2],[2,6]]` | `[-1.0,4.0]` |
+
+Respaldo: práctica 7 diap. 16, 21, 28 y 29; continuación diap. 5; foto de pizarrón. [Guía de sintaxis: operadores y división](sintaxisHaskell.md). Revisión estática; no se ejecutó en GHCi. Próxima variante: [Vehículos 11/12/2024](../../parciales/masParciales/WhatsApp%20Image%202026-11-11%20at%2015.35.59.jpeg), promedios mayores que un umbral (margen derecho recortado).
+
+
+## 11. Cómo enganchar las auxiliares sin perderse
 
 1. Leer la consigna y escribir entrada y salida, incluso el nivel de anidamiento.
 2. Dar el tipo de cada función y el caso base.
@@ -338,11 +417,11 @@ Los fragmentos son esquemas; añadir parámetros extra en las llamadas cuando la
 - [ ] La recursión avanza y contempla `[]`, `[[]]`, ninguna coincidencia y los demás límites relevantes.
 - [ ] Respeté la restricción de funciones predefinidas del enunciado y puedo resolver una variante sin mirar la solución.
 
-## 11. Fuentes y alcance
+## 12. Fuentes y alcance
 
 - [Práctica 7](../../practica/enunciados/Clase%207%20-%20Practica.pptx): diap. 8 (restricción de `map`, `filter`, `take`, `takeWhile`), 24–25 (listas y operaciones), 28–34 (recursión, parámetros, auxiliares).
 - [Continuación de Funcional](../../teoria/material/Clase8-Continuacion-Progr%20Func.pptx): diap. 3–5 (listas, operaciones, paridad), 14–16 (recorrido exterior, guardas y auxiliares), 17 y 22 (selección de sublistas).
 - [Revisión del práctico 13/11/2026](../../parciales/revisionParcial20261113.md): firmas de todas las funciones, incluidas las auxiliares.
-- Fotos de Inmobiliaria, Feria y Club enlazadas en las secciones correspondientes.
+- Fotos de Inmobiliaria, Feria, Club, Laboratorio y pizarrón enlazadas en las secciones correspondientes.
 
-Los ejemplos y las trazas de esta guía son adaptaciones y propuestas de estudio contrastadas con las presentaciones y fotos originales consultadas. No se afirma que los nombres alternativos estén prohibidos, ni que `++` y `concat` estén expresamente prohibidos en todos los exámenes. La lectura directa de los dos PDF teóricos quedó pendiente en esta ronda. Resultados esperados revisados por razonamiento; no se ejecutó el código en GHCi.
+Los ejemplos y las trazas de esta guía son adaptaciones y propuestas de estudio contrastadas con las presentaciones y fotos originales consultadas. No se afirma que los nombres alternativos estén prohibidos, ni que `++` y `concat` estén expresamente prohibidos en todos los exámenes. El 11/12 se revisó el texto de los dos PDF teóricos, sin inspección visual completa de sus páginas. Resultados esperados revisados por razonamiento; no se ejecutó el código en GHCi.
