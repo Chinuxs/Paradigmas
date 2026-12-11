@@ -30,6 +30,8 @@ Funciones que calculan resultados a partir de sus argumentos.
 
 **Temas:** tipos · guardas · caso base · recursión · listas · listas de listas.
 
+🎯 [Guía de listas recursivas para el recuperatorio: Char, concatenación, filtrado y aplanamiento](estudio/funcional/listasRecursivas.md).
+
 💻 [Cómo cargar y probar funciones en VS Code](estudio/funcional/entornoVscode.md).
 
 ---
