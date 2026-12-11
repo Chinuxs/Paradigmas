@@ -4,9 +4,11 @@
 
 ⚡ [Resumen de teoría y práctica](resumen.md)
 
-🎯 [Guía ampliada: filtrado, concatenación y aplanamiento](listasRecursivas.md) · incluye Inmobiliaria 2024 y Feria 2025, resoluciones desplegables, trazas y casos límite.
+🎯 [Guía ampliada: filtrado, concatenación y aplanamiento](listasRecursivas.md) · incluye Inmobiliaria 2024, Feria 2025 y Club 2025, resoluciones desplegables, trazas y casos límite.
 
 > **Receta:** leer la salida → escribir el tipo → separar niveles → caso base → paso recursivo → trazar un ejemplo.
+
+🧰 [Sintaxis y expresiones de Haskell](sintaxisHaskell.md): enseñar y practicar estas herramientas antes de exigirlas en un ejercicio.
 
 ## Control obligatorio de entrega
 
@@ -130,6 +132,8 @@ Para paridad, en Haskell se escribe ``longitud xs `mod` 2 == 0``. Una longitud d
 
 | Error | Corrección |
 | --- | --- |
+| Comparar con `!=` | Usar `/=`. |
+| Escribir `a : b` con dos enteros | Construir `a : b : []` o `[a,b]`; si ya existe la lista restante, `a : b : resto`. |
 | Olvidar una auxiliar | Escribir su firma y sus casos también. |
 | Devolver `0` cuando se espera una lista | Revisar el tipo: puede corresponder `[]`. |
 | Omitir el parámetro `n` en una llamada | Mantener la aridad y transmitirlo si corresponde. |
