@@ -4,11 +4,15 @@
 
 ⚡ [Resumen de teoría y práctica](resumen.md)
 
+🎯 [Guía ampliada: filtrado, concatenación y aplanamiento](listasRecursivas.md) · incluye Inmobiliaria 2024 y Feria 2025, resoluciones desplegables, trazas y casos límite.
+
 > **Receta:** leer la salida → escribir el tipo → separar niveles → caso base → paso recursivo → trazar un ejemplo.
 
 ## Control obligatorio de entrega
 
 Según la [revisión del parcial del 13/11/2026](../../parciales/revisionParcial20261113.md), el docente señaló la falta de tipos en todas las funciones. Escribir las firmas de la principal y de cada auxiliar antes de resolver; comprobar tipos de entrada, salida y de cada rama. No omitirlas aunque Haskell pueda inferirlas. Elegir tipos conforme a la consigna (por ejemplo, `[[Int]] -> [Int]`); practicar el caso vacío y respetar las restricciones de primitivas de cada hoja.
+
+Antes de corregir un ejercicio, contrastar la consigna y el material original; usar `(x:xs)` y `(xs:xss)` como notación de estudio, sin afirmar que otros nombres sean inválidos. Comprobar la cantidad de argumentos y el tipo de la cabeza, cola y retorno recursivo.
 
 ## 1. Mirá qué debe devolver
 
@@ -128,6 +132,10 @@ Para paridad, en Haskell se escribe ``longitud xs `mod` 2 == 0``. Una longitud d
 | --- | --- |
 | Olvidar una auxiliar | Escribir su firma y sus casos también. |
 | Devolver `0` cuando se espera una lista | Revisar el tipo: puede corresponder `[]`. |
+| Omitir el parámetro `n` en una llamada | Mantener la aridad y transmitirlo si corresponde. |
+| Usar `:` como si fuera ELSE | `otherwise` cubre los casos restantes; `:` construye listas. |
+| Concatenar un elemento con una lista de tipo incompatible | Revisar las firmas de `:` y `++`; usar auxiliar propia cuando se exige. |
+| Escribir `char` o `int` | Los tipos concretos se llaman `Char` e `Int`. |
 | Confundir `xs` con `xss` | La primera es una sublista; la segunda contiene las restantes. |
 | Volver a llamar con la entrada completa | Continuar con la cola para acercarse al caso base. |
 | Usar `length` o `map` sin revisar la consigna | Desarrollar las auxiliares requeridas. |
