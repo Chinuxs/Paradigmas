@@ -145,6 +145,13 @@ Recordá: `:` no es ELSE. La guarda tiene forma `| condicion = resultado`; `othe
 
 [Guía de sintaxis y expresiones](sintaxisHaskell.md) · [Club 2025: dos conteos por sublista](listasRecursivas.md). Las variantes son sintaxis estándar; no todas aparecen literalmente en las fuentes docentes. Priorizar `:` como en la práctica 7, diap. 34.
 
+### Promedios y condiciones
+
+- `&&`: AND, ambas condiciones verdaderas. Práctica 7, diap. 21.
+- `/` requiere operandos fraccionarios (`Float`); `mod` requiere enteros (`Int`). El tipo de retorno no convierte operandos automáticamente.
+- `longitud xs > 0` protege contra la división por cero; combinar con la condición de paridad. Un promedio es un elemento, se agrega con `:`.
+- `fromIntegral` es estándar, pero sin respaldo específico localizado. La foto del pizarrón divide dos Int y no compila literalmente; ver [promedios y adaptaciones](listasRecursivas.md#10-promedios-condicionados--laboratorio-07112025-s22).
+
 ## ✅ Repaso antes de resolver
 
 - [ ] Escribí todas las auxiliares necesarias y sus tipos.
