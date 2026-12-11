@@ -122,6 +122,10 @@ duplicar (x:xs) = (2 * x) : duplicar xs
 
 `++` concatena dos listas. Si una consigna exige implementar las auxiliares, desarrollar también la concatenación que necesites.
 
+También se pueden construir listas con expresiones: `[x+1,x*2]` o `[doble x,doble (x+1)]`. Todos sus elementos deben tener el mismo tipo. `4 : 5 : []` equivale a `4 : (5 : [])` y a `[4,5]`. `4 : 5` es incorrecto porque el segundo operando no es una lista. La desigualdad estándar se escribe `/=`, no `!=`.
+
+**[Sintaxis y expresiones de Haskell](sintaxisHaskell.md):** ejemplos de construcción, agrupación, operadores y respaldo de la cátedra, con límites explícitos.
+
 ## 7. Dos niveles de trabajo
 
 Para obtener la longitud de cada sublista:
