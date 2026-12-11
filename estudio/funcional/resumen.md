@@ -38,6 +38,8 @@ signo x
 | Escribo… | Significa… |
 | --- | --- |
 | `Int`, `Bool`, `Char` | Entero, booleano, carácter. |
+| `[Char]` / `String` | Lista de caracteres; `"mar"` equivale a `['m','a','r']`. |
+| `[[Char]]` | Lista de listas de caracteres. |
 | `[Int]` | Lista de enteros. |
 | `[[Int]]` | Lista de listas de enteros. |
 | `[a] -> Int` | Recibe una lista de cualquier tipo y devuelve un entero. |
@@ -109,6 +111,26 @@ Usa `contar` de arriba como auxiliar. Para `[[3,7],[2],[]]`, el resultado es `[2
 📎 [Continuación](../../teoria/material/Clase8-Continuacion-Progr%20Func.pptx), diap. 17 y 22. La solución de la diap. 22 omite el caso de la lista exterior vacía: al completarla debe retornar `[]`.
 
 **Criterio confirmado en revisión docente:** declarar tipos de todas las funciones, incluso auxiliares. Ver [revisión del práctico 13/11/2026](../../parciales/revisionParcial20261113.md).
+
+### Aplanar, filtrar y transformar
+
+| Salida requerida | Cómo construirla |
+| --- | --- |
+| Lista plana con todos los elementos | `concatenar xs (aplanar xss)` |
+| Lista plana con elementos filtrados | `concatenar (filtrarPropio xs) (funcion xss)` |
+| Conservar sublista | `xs : funcion xss` |
+| Transformar sublista | `auxiliar xs : funcion xss` |
+| Descartar sublista | `funcion xss` |
+
+```haskell
+concatenar :: [a] -> [a] -> [a]
+concatenar [] ys = ys
+concatenar (x:xs) ys = x : concatenar xs ys
+```
+
+Recordá: `:` no es ELSE. La guarda tiene forma `| condicion = resultado`; `otherwise` cubre los demás casos. Si se recibe un parámetro adicional, pasarlo en la recursión según la firma. En una lista simple usamos `(x:xs)`; en una lista anidada, `(xs:xss)`. No confundir el carácter `'a'` con la lista `"a"`.
+
+[Ver guía de listas recursivas](listasRecursivas.md): ejemplos completos con tipos concretos, Inmobiliaria 2024, Feria 2025, variantes y casos límite.
 
 ## ✅ Repaso antes de resolver
 
