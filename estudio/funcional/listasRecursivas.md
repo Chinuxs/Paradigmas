@@ -1,0 +1,277 @@
+# 🔁 Funcional · Filtrar, concatenar y transformar listas
+
+[← Tema](inicio.md) · [Teoría](teoria.md) · [Práctica](practica.md) · [Resumen](resumen.md)
+
+> Guía de apoyo para el recuperatorio: elegir la forma del resultado, separar responsabilidades y combinar funciones recursivas sin depender de primitivas de procesamiento de listas. Las soluciones son propuestas de estudio, no soluciones oficiales.
+
+## 1. Qué tipo de dato estoy manejando
+
+| Tipo | Ejemplo | Significado |
+| --- | --- | --- |
+| `Char` | `'a'` | Un carácter. |
+| `[Char]` o `String` | `"mar"` | Una lista de caracteres: `['m','a','r']`. |
+| `[[Char]]` | `["mar","cielo"]` | Una lista de listas de caracteres. |
+| `[Int]` | `[2,3,4]` | Una lista de enteros. |
+| `[[Int]]` | `[[2,3],[4]]` | Una lista de listas de enteros. |
+
+`'a'` es un elemento; `"a"` es una lista de un elemento. Escribir `Char` e `Int` con mayúscula inicial: `char` e `int` son variables de tipo, no esos tipos concretos.
+
+### Notación de la cátedra
+
+| Patrón | Cabeza | Cola |
+| --- | --- | --- |
+| `(x:xs)` en `[Int]` | `x :: Int` | `xs :: [Int]` |
+| `(x:xs)` en `[Char]` | `x :: Char` | `xs :: [Char]` |
+| `(xs:xss)` en `[[Int]]` | `xs :: [Int]` | `xss :: [[Int]]` |
+| `(xs:xss)` en `[[Char]]` | `xs :: [Char]` | `xss :: [[Char]]` |
+
+Para `["mar","cielo"]`, `xs = "mar"` y `xss = ["cielo"]`. Dentro de una auxiliar que recibe `"mar"`, `x = 'm'` y `xs = "ar"`. Las variables son locales a cada ecuación; se pueden reutilizar nombres en distintas funciones. Adoptar esta notación por su claridad y por ser la de la práctica 7, diap. 24, y continuación, diap. 3. Otros nombres son válidos en Haskell; no hay evidencia de una penalización docente por usarlos. `ys` distingue una segunda lista independiente (las diap. 25 y 4 usan nombres distintos para listas distintas).
+
+## 2. Guardas: condición y resultado
+
+```haskell
+signo :: Int -> Int
+signo x
+    | x > 0     = 1
+    | x == 0    = 0
+    | otherwise = -1
+```
+
+La primera guarda verdadera selecciona toda la expresión a la derecha de `=`. Conceptualmente se parece a IF / ELSE IF / ELSE. `otherwise` cubre los casos restantes; `:` **no es ELSE**. No escribir `=` después de la cabecera si siguen guardas.
+
+| Objetivo | Expresión típica en el recorrido de una lista |
+| --- | --- |
+| Descartar la cabeza | `funcion xs` |
+| Conservar la cabeza | `x : funcion xs` |
+| Transformar la cabeza | `transformar x : funcion xs` |
+
+La recursividad continúa por la cola. Si la función recibe parámetros extra, deben conservarse o modificarse según la consigna en cada llamada. Por ejemplo, con `f :: [Int] -> Int -> [Int]`, las ecuaciones reciben `f [] n` y `f (x:xs) n`, y las llamadas recursivas pasan también `n`. Una firma con argumentos independientes usa flechas; una tupla usa paréntesis y coma, y no es intercambiable con la primera.
+
+## 3. Construir o concatenar
+
+```haskell
+-- Firmas de los operadores de Haskell:
+(:)  :: a -> [a] -> [a]
+(++) :: [a] -> [a] -> [a]
+```
+
+| Expresión | Resultado |
+| --- | --- |
+| `2 : [3,4]` | `[2,3,4]` |
+| `[2] : [[3,4]]` | `[[2],[3,4]]` |
+| `[2] ++ [3,4]` | `[2,3,4]` |
+| `[2] : [3,4]` | Error de tipos. |
+| `'m' : "r"` | `"mr"` |
+| `"cl" ++ "mr"` | `"clmr"` |
+
+La práctica 7, diap. 25, mezcla la notación de los operadores; arriba se usa la sintaxis real de Haskell. `:` antepone un elemento; `++` une los contenidos de dos listas. Si se exige desarrollar auxiliares propias, reemplazar `++` por la siguiente función.
+
+## 4. Concatenación recursiva propia
+
+```haskell
+concatenar :: [Int] -> [Int] -> [Int]
+concatenar [] ys = ys
+concatenar (x:xs) ys = x : concatenar xs ys
+```
+
+Se recorre únicamente la primera lista; la segunda permanece intacta. Cuando la primera queda vacía, la segunda es el resultado. No se necesitan casos base adicionales ni un recorrido simultáneo.
+
+```text
+concatenar [1,2] [3,4]
+= 1 : concatenar [2] [3,4]
+= 1 : (2 : concatenar [] [3,4])
+= 1 : (2 : [3,4])
+= [1,2,3,4]
+```
+
+| Entrada | Salida esperada |
+| --- | --- |
+| `concatenar [] [3,4]` | `[3,4]` |
+| `concatenar [1,2] []` | `[1,2]` |
+| `concatenar [] []` | `[]` |
+
+La misma implementación puede tiparse para caracteres (`[Char] -> [Char] -> [Char]`) o de manera polimórfica (`[a] -> [a] -> [a]`). En los ejercicios siguientes se usan tipos concretos y nombres separados para facilitar la entrega en papel.
+
+## 5. Aplanamiento simple
+
+Entrada `[[Int]]`, salida `[Int]`. Conservar orden y repeticiones.
+
+<details>
+<summary>Ver variante con ++ (si está permitido)</summary>
+
+```haskell
+aplanarConOperador :: [[Int]] -> [Int]
+aplanarConOperador [] = []
+aplanarConOperador (xs:xss) = xs ++ aplanarConOperador xss
+```
+
+</details>
+
+<details>
+<summary>Ver resolución sin ++ ni concat</summary>
+
+```haskell
+aplanar :: [[Int]] -> [Int]
+aplanar [] = []
+aplanar (xs:xss) = concatenar xs (aplanar xss)
+```
+
+Usa `concatenar` de la sección anterior. La cabeza `xs` es `[Int]`; `xss` es `[[Int]]`; la llamada `aplanar xss` retorna `[Int]`. Por eso se pasa el resultado de la llamada como segundo argumento, entre paréntesis. No agregar otro `:` en la función exterior.
+
+```text
+aplanar [[1,2],[],[3]]
+= concatenar [1,2] (aplanar [[],[3]])
+= concatenar [1,2] (concatenar [] (aplanar [[3]]))
+= concatenar [1,2] (concatenar [] (concatenar [3] []))
+= [1,2,3]
+```
+
+</details>
+
+Casos esperados: `aplanar [] = []`, `aplanar [[]] = []`, `aplanar [[1],[],[2,2]] = [1,2,2]`. Una sublista vacía no es la lista exterior vacía y no corta el recorrido. El único caso base de la función exterior es `[]`.
+
+El ejercicio se usa como variante didáctica; el enunciado exacto del examen reciente no está disponible.
+
+## 6. Filtrado y aplanamiento — Inmobiliaria, 29/11/2024 (S23)
+
+[Foto original, punto 2](../../parciales/imagenesRecibidas/WhatsApp%20Image%202026-11-05%20at%2019.16.40.jpeg). Dada una lista de listas de letras, retornar una lista sin vocales. Ejemplo normalizado a sintaxis Haskell: `["cielo","playa","mar","sierras"]` → `"clplymrsrrs"`.
+
+Primero resolver una sublista; después unir los resultados de todas. Usamos recursión explícita y evitamos `filter`, `concat` y `++` como entrenamiento, aunque esta hoja no expresa esa restricción. Se consideran las cinco vocales minúsculas del ejemplo; si se exigen mayúsculas o acentos, adaptar la condición según la consigna.
+
+<details>
+<summary>Ver resolución después de intentar</summary>
+
+```haskell
+quitarVocales :: [Char] -> [Char]
+quitarVocales [] = []
+quitarVocales (x:xs)
+    | x == 'a' = quitarVocales xs
+    | x == 'e' = quitarVocales xs
+    | x == 'i' = quitarVocales xs
+    | x == 'o' = quitarVocales xs
+    | x == 'u' = quitarVocales xs
+    | otherwise = x : quitarVocales xs
+
+concatenarChar :: [Char] -> [Char] -> [Char]
+concatenarChar [] ys = ys
+concatenarChar (x:xs) ys = x : concatenarChar xs ys
+
+sinVocales :: [[Char]] -> [Char]
+sinVocales [] = []
+sinVocales (xs:xss) =
+    concatenarChar (quitarVocales xs) (sinVocales xss)
+```
+
+Para `["mar","cielo"]`, la primera auxiliar retorna `"mr"`, la llamada recursiva retorna `"cl"` y `concatenarChar "mr" "cl"` retorna `"mrcl"`. La función principal no necesita acceder a cada letra: delega esa responsabilidad.
+
+</details>
+
+| Entrada | Salida esperada |
+| --- | --- |
+| `[]` | `""` |
+| `[""]` | `""` |
+| `["aeiou","xyz"]` | `"xyz"` |
+| `["m","", "ar"]` | `"mr"` |
+| `["cielo","playa","mar","sierras"]` | `"clplymrsrrs"` |
+
+## 7. Aplanamiento condicionado — variante de entrenamiento
+
+Dada una lista de listas de enteros, devolver una lista simple con los números pares (no las sublistas de longitud par). Sin `filter`, `concat` ni `++`. Ejemplo: `[[1,2,3],[4,5,6],[7,8,9]]` → `[2,4,6,8]`.
+
+<details>
+<summary>Ver resolución después de intentar</summary>
+
+```haskell
+pares :: [Int] -> [Int]
+pares [] = []
+pares (x:xs)
+    | x `mod` 2 == 0 = x : pares xs
+    | otherwise = pares xs
+
+aplanarPares :: [[Int]] -> [Int]
+aplanarPares [] = []
+aplanarPares (xs:xss) =
+    concatenar (pares xs) (aplanarPares xss)
+```
+
+Reutiliza `concatenar` de la sección 4. El filtro interior cambia con respecto a las vocales, pero no el patrón exterior.
+
+</details>
+
+Casos esperados: `[[],[2,3],[]]` → `[2]`; `[[1,3],[5,7]]` → `[]`; `[[-4,-3,0],[2,5]]` → `[-4,0,2]`. El cero y los enteros negativos divisibles por dos también son pares.
+
+## 8. Transformación de sublistas — Feria, 28/11/2025 (S23)
+
+[Foto original, punto 2](../../parciales/imagenesRecibidas/WhatsApp%20Image%202026-11-05%20at%2019.16.41.jpeg). Recibir una lista de listas de enteros y un entero n. Incrementar cada entero en n **solo en las sublistas de cantidad par de elementos**; conservar las impares sin cambios. La hoja exige desarrollar las funciones utilizadas sin primitivas de Haskell. En la resolución usamos operadores básicos enseñados (`+`, `mod`, `==`, `:`) y auxiliares propias, no `length`, `map`, etc.
+
+<details>
+<summary>Ver resolución después de intentar</summary>
+
+```haskell
+longitudEnteros :: [Int] -> Int
+longitudEnteros [] = 0
+longitudEnteros (x:xs) = 1 + longitudEnteros xs
+
+incrementar :: [Int] -> Int -> [Int]
+incrementar [] n = []
+incrementar (x:xs) n = (x+n) : incrementar xs n
+
+incrementarSublistasPares :: [[Int]] -> Int -> [[Int]]
+incrementarSublistasPares [] n = []
+incrementarSublistasPares (xs:xss) n
+    | longitudEnteros xs `mod` 2 == 0 =
+        incrementar xs n : incrementarSublistasPares xss n
+    | otherwise = xs : incrementarSublistasPares xss n
+```
+
+Acá la salida es `[[Int]]`. Una sublista es un elemento de la lista exterior; por eso se usa `:` directamente, sin concatenar. La condición evalúa la longitud, no la paridad de cada entero. Ambas guardas conservan una sublista. El argumento `n` debe recibirse y transmitirse en cada llamada.
+
+</details>
+
+| Entrada (lista y n) | Salida esperada |
+| --- | --- |
+| `[[3,1,2,7],[5,6],[1,2,3,4,5],[3,5,6]] 2` | `[[5,3,4,9],[7,8],[1,2,3,4,5],[3,5,6]]` |
+| `[] 2` | `[]` |
+| `[[],[1,2],[]] 2` | `[[],[3,4],[]]` |
+| `[[1],[2,3,4]] 2` | `[[1],[2,3,4]]` |
+| `[[1,2],[3]] (-1)` | `[[0,1],[3]]` |
+
+Una lista de longitud cero es par, pero incrementar una lista vacía devuelve `[]` y conserva su lugar.
+
+## 9. Cómo enganchar las auxiliares sin perderse
+
+1. Leer la consigna y escribir entrada y salida, incluso el nivel de anidamiento.
+2. Dar el tipo de cada función y el caso base.
+3. Separar cabeza y cola; anotar sus tipos.
+4. Resolver la cabeza (contar, filtrar, conservar, transformar).
+5. Suponer que la llamada recursiva devuelve correctamente el resultado de la cola, según su firma.
+6. Unir la cabeza procesada con ese resultado mediante el operador o auxiliar compatible.
+
+| Resultado exterior | Construcción típica |
+| --- | --- |
+| Un número por sublista: `[Int]` | `contar xs : funcion xss` |
+| Lista plana de todos los resultados interiores: `[Int]` o `[Char]` | `concatenar (auxiliar xs) (funcion xss)` |
+| Lista de listas: conservar una sublista | `xs : funcion xss` |
+| Lista de listas: transformar una sublista | `auxiliar xs : funcion xss` |
+| Descartar una sublista | `funcion xss` |
+
+Los fragmentos son esquemas; añadir parámetros extra en las llamadas cuando la firma los requiera. Si se combinan funciones, agrupar cada expresión que constituye un argumento. No confundir la cabeza exterior `xs` con una variable `x` que solo existe dentro de otra función.
+
+### Controles antes de entregar
+
+- [ ] Comparé la consigna original y las diapositivas pertinentes; distinguí convenciones docentes de requisitos confirmados.
+- [ ] Declaré todas las firmas, incluso auxiliares, y respeté los patrones `(x:xs)` y `(xs:xss)`.
+- [ ] Verifiqué la cantidad de argumentos de cada ecuación y llamada.
+- [ ] Cada rama retorna el tipo pedido; elegí correctamente entre elemento, lista y lista de listas.
+- [ ] Las guardas usan `| condicion = resultado`; `otherwise` no es `:`.
+- [ ] La recursión avanza y contempla `[]`, `[[]]`, ninguna coincidencia y los demás límites relevantes.
+- [ ] Respeté la restricción de funciones predefinidas del enunciado y puedo resolver una variante sin mirar la solución.
+
+## 10. Fuentes y alcance
+
+- [Práctica 7](../../practica/enunciados/Clase%207%20-%20Practica.pptx): diap. 8 (restricción de `map`, `filter`, `take`, `takeWhile`), 24–25 (listas y operaciones), 28–34 (recursión, parámetros, auxiliares).
+- [Continuación de Funcional](../../teoria/material/Clase8-Continuacion-Progr%20Func.pptx): diap. 3–5 (listas, operaciones, paridad), 14–16 (recorrido exterior, guardas y auxiliares), 17 y 22 (selección de sublistas).
+- [Revisión del práctico 13/11/2026](../../parciales/revisionParcial20261113.md): firmas de todas las funciones, incluidas las auxiliares.
+- Fotos de Inmobiliaria y Feria enlazadas en las secciones correspondientes.
+
+Los ejemplos y las trazas de esta guía son adaptaciones y propuestas de estudio contrastadas con las presentaciones y fotos originales consultadas. No se afirma que los nombres alternativos estén prohibidos, ni que `++` y `concat` estén expresamente prohibidos en todos los exámenes. La lectura directa de los dos PDF teóricos quedó pendiente en esta ronda. Resultados esperados revisados por razonamiento; no se ejecutó el código en GHCi.
